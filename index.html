@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Михаил Семёнов - Заместитель генерального директора по ИТ НПП ТЭК. Экспертиза в управлении проектами, автоматизации и ИТ-инфраструктуре.">
+    <title>Михаил Семёнов - Главная</title>
+    <link rel="icon" href="img/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media (max-width: 767px) {
+            #navMenu {
+                text-align: center;
+            }
+
+            #navMenu a {
+                display: block;
+                padding: 12px 16px;
+                margin: 4px 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+
+            #navMenu a:last-child {
+                border-bottom: none;
+            }
+
+            #navMenu a:hover {
+                background-color: rgba(37, 99, 235, 0.1);
+            }
+        }
+        #navMenu {
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #navMenu.open {
+            max-height: 500px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 767px) {
+            .image-carousel .carousel-control {
+                width: 30px;
+                height: 30px;
+
+                left: 10px;
+                right: auto;
+            }
+            .image-carousel .carousel-control.next {
+                right: 10px;
+                left: auto;
+            }
+            .image-carousel .carousel-control {
+                z-index: 20;
+            }
+            #contact .flex-1 {
+                padding: 1rem;
+            }
+            #certificates .grid {
+                grid-template-columns: 1fr;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .image-carousel {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+        }
+        .carousel-item {
+            min-width: 100%;
+            flex: 0 0 100%;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+        .carousel-control.prev { left: 10px; }
+        .carousel-control.next { right: 10px; }
+        .nav-menu a.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+        .hero-container {
+            position: relative;
+            min-height: 500px;
+            overflow: visible;
+        }
+        .hero-text {
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 4px solid #93c5fd;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 400px;
+        }
+        .hero-image {
+            position: absolute;
+            bottom: 0;
+            right: 10;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            position: relative;
+            max-width: 80%;
+            max-height: 80vh;
+            width: auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            color: #1e3a8a;
+        }
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .modal-close {
+            position: absolute;
+            top: -1.5rem;
+            right: -1.5rem;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+        }
+        .certificate-image {
+            cursor: pointer;
+        }
+        @media (max-width: 767px) {
+            .hero-container {
+                min-height: auto;
+                padding-bottom: 0;
+            }
+            .hero-image {
+                position: static;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .hero-text {
+                padding-left: 0;
+                border-left: none;
+                min-height: auto;
+            }
+            .modal-content {
+                max-width: 90%;
+                max-height: 70vh;
+            }
+            .modal-content img {
+                max-height: 70vh;
+            }
+            .modal-close {
+                top: -1rem;
+                right: -1rem;
+            }
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)" /><circle cx="30" cy="40" r="1.5" fill="rgba(255,255,255,0.1)" /><circle cx="70" cy="70" r="2.5" fill="rgba(255,255,255,0.1)" /></svg>');
+            animation: moveDots 10s infinite linear;
+            opacity: 0.2;
+        }
+        @keyframes moveDots {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .about-text {
+            max-width: 50%;
+            color: #ffffff;
+        }
+        .vertical-line {
+            width: 2px;
+            height: 80%;
+            background: linear-gradient(to bottom, transparent, #ffffff, transparent);
+            animation: growLine 2s ease-out forwards;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        @keyframes growLine {
+            0% { height: 0; }
+            100% { height: 80%; }
+        }
+        .quote {
+            font-style: italic;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-top: 1rem;
+        }
+        .quote::before {
+            content: '“';
+            font-family: 'Russo One', sans-serif;
+            font-size: 2rem;
+            color: #10b981;
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+        }
+        .photo {
+            border: 2px solid #93c5fd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .photo-info {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.875rem;
+            color: #1f2937;
+        }
+        .cta-button {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: #10b981;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: #047857;
+        }
+        .social-icons {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icons a {
+            color: #ffffff;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #10b981;
+        }
+        @media (max-width: 767px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-text {
+                max-width: 100%;
+            }
+            .vertical-line {
+                display: none;
+            }
+            .photo {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+  <header class="bg-white shadow sticky top-0 z-10">
+      <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+              <a href="https://npptec.ru">
+                  <img src="img/Logo.png" alt="Logo" class="h-12">
+              </a>
+              <a href="index.html" class="text-3xl font-bold text-gray-800" style="font-family: 'Russo One', sans-serif;">
+                  Михаил <span class="text-blue-600">Семёнов</span>
+              </a>
+          </div>
+          <nav class="hidden md:flex space-x-6 nav-menu">
+              <a href="articles.html" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Статьи</a>
+              <a href="projects.html" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Проекты</a>
+              <a href="index.html#company" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#company'); return false;">Компания</a>
+              <a href="index.html#contact" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#contact'); return false;">Контакты</a>
+          </nav>
+          <button class="md:hidden text-3xl" id="mobileMenuToggle">☰</button>
+          <nav class="md:hidden flex-col absolute top-full left-0 right-0 bg-white shadow p-4" id="navMenu">
+              <a href="articles.html" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Статьи</a>
+              <a href="projects.html" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Проекты</a>
+              <a href="index.html#company" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#company'); return false;">Компания</a>
+              <a href="index.html#contact" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#contact'); return false;">Контакты</a>
+          </nav>
+      </div>
+  </header>
+
+    <main>
+      <section class="about-section" id="about-me">
+    <div class="container mx-auto px-4">
+        <div class="vertical-line"></div>
+        <div class="about-content">
+            <div class="about-text">
+                <h1 class="text-2xl font-bold mb-4" style="font-family: 'Russo One', sans-serif;">Михаил Николаевич Семёнов</h1>
+                <p class="text-lg mb-4 font-light leading-relaxed">Заместитель генерального директора по информационным технологиям НПП ТЭК</p>
+                <p class="mb-4">Я — Михаил Семёнов, заместитель генерального директора по ИТ НПП «Томская электронная компания» с более чем Х-летним опытом в IT-управлении и цифровизации. Руковожу реализацией более Х проектов, направленных на автоматизацию и оптимизацию бизнес-процессов.</p>
+                <div class="quote">
+                    «Продуктивная работа — это искусство превращать идеи в результаты»
+                </div>
+                <a href="#contact" class="cta-button" onclick="smoothScroll('#contact'); return false;">Связаться</a>
+            </div>
+            <div class="photo">
+                <img src="img/Worker.png" alt="Михаил Семёнов">
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section class="py-16 bg-white" id="about">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Мой подход</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-8 rounded-lg shadow hover:shadow-lg hover:scale-105 transition leading-relaxed">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-8 h-8 text-[#2563eb]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">ИТ-инновации</h3>
+                        <p>Автоматизация процессов и развитие инфраструктуры для бизнеса.</p>
+                    </div>
+                    <div class="bg-blue-50 p-8 rounded-lg shadow hover:shadow-lg hover:scale-105 transition leading-relaxed">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-8 h-8 text-[#2563eb]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">Командная работа</h3>
+                        <p>Эффективная команда — ключ к успеху любого проекта.</p>
+                    </div>
+                    <div class="bg-blue-50 p-8 rounded-lg shadow hover:shadow-lg hover:scale-105 transition leading-relaxed">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-8 h-8 text-[#2563eb]" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-center">Партнёрство</h3>
+                        <p>Надёжные и долгосрочные отношения с партнёрами.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-100" id="company">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1">
+                        <div class="image-carousel relative">
+                            <div class="carousel-inner">
+                                <div class="carousel-item">
+                                    <img src="img/carousel/photo1.jpg" alt="Офис НПП ТЭК" class="w-full rounded-lg shadow">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="img/carousel/photo2.png" alt="Оборудование НПП ТЭК" class="w-full rounded-lg shadow">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="img/carousel/photo3.jpeg" alt="Команда НПП ТЭК" class="w-full rounded-lg shadow">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="img/carousel/photo4.jpg" alt="Проект НПП ТЭК" class="w-full rounded-lg shadow">
+                                </div>
+                            </div>
+                            <button class="carousel-control prev">❮</button>
+                            <button class="carousel-control next">❯</button>
+                        </div>
+                    </div>
+                    <div class="flex-1 fade-in-up">
+                        <h2 class="text-3xl font-bold mb-4">О компании</h2>
+                        <p class="text-gray-600 mb-4">НПП «Томская электронная компания» — лидер в разработке программного обеспечения и инженерных решений.</p>
+                        <a href="https://npptec.ru" class="bg-[#2dd4bf] text-white px-6 py-2 rounded hover:bg-[#26a69a] transition">Посетить сайт</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white" id="certificates">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Сертификаты</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser0.png" alt="SolidWorks" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Внедрение современного ПО от SolidWorks</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser1.png" alt="EnglB1" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Общий английский язык В1</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser2.png" alt="1C" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">1С:Концепция и Торговый функционал</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser3.png" alt="1C" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">1С:Планирование и Бюджетирование</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser4.png" alt="TechExp" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Пользователь справочной системы "Техэксперт"</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser5.jpg" alt="ITIL v3" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Основы ITIL v3 2011</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser6.png" alt="Project Management" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Управление проектами компании</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser7.png" alt="MS SQL" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Создание запросов на языке Transact-SQL</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-lg transition">
+                        <img src="img/cert/ser8.png" alt="SQL" class="certificate-image w-full h-48 object-contain p-4 bg-gray-50">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600">Написание запросов в MS SQL Server 2008</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white" id="contact">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-8">Контакты</h2>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1 space-y-4">
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg hover:bg-opacity-20 transition cursor-pointer" onclick="window.location.href='mailto:semyonovmn@gmail.com'">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Email</h4>
+                                    <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2e5d4b43574140415843406e49434f4742004d4143">[email&#160;protected]</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg hover:bg-opacity-20 transition cursor-pointer" onclick="window.location.href='tel:+73822999784'">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1.45 1 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Телефон</h4>
+                                    <p>+7(3822) 999-784</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg hover:bg-opacity-20 transition cursor-pointer" onclick="window.open('https://t.me/SemyonovMN', '_blank')">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.74 8.21c-.15.72-.54.89-1.1.56l-3-2.21-1.45 1.39c-.16.16-.30-.3l.21-3 5.57-5.07c.24-.22-.05-.34-.37-.12l-6.87 4.33-2.96-.92c-.72-.22-.73-.72.15-1.07l11.57-4.46c.45-.17.85.1.7.85z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Telegram</h4>
+                                    <p>@SemyonovMN</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <h3 class="font-semibold text-center mb-4">Часы работы</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span>Понедельник - Пятница</span>
+                                    <span>09:00 - 18:00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Суббота - Воскресенье</span>
+                                    <span>Выходной</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="flex-1 bg-white bg-opacity-10 p-6 rounded-lg" id="contactForm">
+                        <h3 class="text-xl font-semibold text-center mb-6">Связаться со мной</h3>
+                        <div class="mb-4">
+                            <input type="text" name="name" placeholder="Ваше имя" required class="w-full p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-white placeholder-opacity-70">
+                        </div>
+                        <div class="mb-4">
+                            <input type="email" name="email" placeholder="Ваш email" required class="w-full p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-white placeholder-opacity-70">
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" name="subject" placeholder="Тема сообщения" required class="w-full p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-white placeholder-opacity-70">
+                        </div>
+                        <div class="mb-4">
+                            <textarea name="message" rows="5" placeholder="Ваше сообщение" required class="w-full p-2 rounded bg-white bg-opacity-10 border border-white border-opacity-20 text-white placeholder-white placeholder-opacity-70"></textarea>
+                        </div>
+                        <div class="flex items-start gap-2 mb-4">
+                            <input type="checkbox" id="privacyCheckbox" name="privacyCheckbox" required class="mt-1">
+                            <label for="privacyCheckbox" class="text-sm">Я даю согласие на обработку персональных данных в соответствии с <a href="https://npptec.ru/policy" class="underline">Политикой конфиденциальности</a></label>
+                        </div>
+                        <button type="submit" class="w-full bg-[#2dd4bf] text-[#1e3a8a] py-3 rounded mt-4 hover:bg-[#26a69a] transition">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between">
+            <div>
+                <h3 class="text-lg font-bold" style="font-family: 'Russo One', sans-serif;">Михаил Семёнов</h3>
+                <p><a href="articles.html" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Статьи</a></p>
+                <p><a href="projects.html" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Проекты</a></p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold" style="font-family: 'Russo One', sans-serif;">ООО НПП "ТЭК"</h3>
+                <p><a href="https://npptec.ru" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Сайт • https://npptec.ru</a></p>
+                <p><a href="https://yandex.ru/maps/-/CHg36TYp" target="_blank" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">634040, Россия, г. Томск, ул. Высоцкого, д. 33</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="certificateModal" class="modal">
+        <div class="modal-content">
+            <span id="modalClose" class="modal-close">×</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span id="successModalClose" class="modal-close">×</span>
+            <h3 class="text-xl font-semibold mb-4">Успешно!</h3>
+            <p>Сообщение отправлено! Мы свяжемся с вами в ближайшее время.</p>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function() {
+            emailjs.init('s94JtioHFxNr7hp8M'); // тут необходимо поменять id на ваш
+        })();
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM загружен, проверка хэш-тега...');
+            setTimeout(() => {
+                const hash = window.location.hash;
+                console.log('Текущий хэш:', hash);
+                if (hash) {
+                    const target = document.querySelector(hash);
+                    if (target) {
+                        console.log('Найден элемент:', hash, target);
+                        const headerOffset = 70;
+                        const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                        const offsetPosition = elementPosition - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        console.warn('Элемент с хэш-тегом', hash, 'не найден');
+                    }
+                } else {
+                    console.log('Хэш-тег отсутствует');
+                }
+            }, 200);
+
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navMenu = document.getElementById('navMenu');
+            mobileMenuToggle.addEventListener('click', () => {
+              navMenu.classList.toggle('open');
+              mobileMenuToggle.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+
+            });
+
+            const carouselInner = document.querySelector('.carousel-inner');
+            const items = document.querySelectorAll('.carousel-item');
+            const prevBtn = document.querySelector('.carousel-control.prev');
+            const nextBtn = document.querySelector('.carousel-control.next');
+            let currentIndex = 0;
+            const totalItems = items.length;
+
+            const updateCarousel = () => {
+                carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            };
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateCarousel();
+            });
+
+            function smoothScroll(target) {
+                const element = document.querySelector(target);
+                if (element) {
+                    const headerOffset = 70;
+                    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const href = anchor.getAttribute('href');
+                    const target = href === 'index.html#company' ? '#company' : href === 'index.html#contact' ? '#contact' : href;
+                    smoothScroll(target);
+                });
+            });
+
+            const certificateModal = document.getElementById('certificateModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalClose = document.getElementById('modalClose');
+            const certificateImages = document.querySelectorAll('.certificate-image');
+
+            certificateImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    certificateModal.style.display = 'flex';
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                });
+            });
+
+            modalClose.addEventListener('click', () => {
+                certificateModal.style.display = 'none';
+            });
+
+            certificateModal.addEventListener('click', (e) => {
+                if (e.target === certificateModal) {
+                    certificateModal.style.display = 'none';
+                }
+            });
+
+            const successModal = document.getElementById('successModal');
+            const successModalClose = document.getElementById('successModalClose');
+
+            successModalClose.addEventListener('click', () => {
+                successModal.style.display = 'none';
+            });
+
+            successModal.addEventListener('click', (e) => {
+                if (e.target === successModal) {
+                    successModal.style.display = 'none';
+                }
+            });
+
+            const contactForm = document.getElementById('contactForm');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const templateParams = {
+                    name: contactForm.name.value,
+                    email: contactForm.email.value,
+                    subject: contactForm.subject.value,
+                    message: contactForm.message.value
+                };
+
+                emailjs.send('service_406ltoo', 'template_9c54fhl', templateParams)  // тут необходимо поменять service_id и template_id
+                    .then((response) => {
+                        console.log('Успешно отправлено:', response);
+                        successModal.style.display = 'flex';
+                        contactForm.reset();
+                        setTimeout(() => {
+                            successModal.style.display = 'none';
+                        }, 5000);
+                    }, (error) => {
+                        console.error('Ошибка отправки:', error);
+                        alert('Произошла ошибка при отправке. Проверьте консоль для деталей.');
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

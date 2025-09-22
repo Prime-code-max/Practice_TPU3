@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Статьи Михаила Семёнова - IT-решения, цифровизация, управление проектами и автоматизация бизнес-процессов в НПП ТЭК.">
+    <title>Статьи</title>
+    <link rel="icon" href="img/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media (max-width: 767px) {
+            #navMenu {
+                text-align: center;
+            }
+
+            #navMenu a {
+                display: block;
+                padding: 12px 16px;
+                margin: 4px 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+
+            #navMenu a:last-child {
+                border-bottom: none;
+            }
+
+            #navMenu a:hover {
+                background-color: rgba(37, 99, 235, 0.1);
+            }
+        }
+        #navMenu {
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #navMenu.open {
+            max-height: 500px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        @media (max-width: 767px) {
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            .search-input {
+                max-height: 40px;
+                padding: 0.5rem 1rem;
+            }
+            .filter-btn {
+                padding: 0.25rem 0.75rem;
+            }
+            .articles-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+            }
+            .article-image, .featured-article .article-image {
+                height: auto;
+                aspect-ratio: 4/3;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .article-title {
+                font-size: 1.5rem;
+            }
+            .modal-content {
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        header {
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #1f2937;
+        }
+        .logo img {
+            height: 50px;
+            object-fit: cover;
+        }
+        .logo-text {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #2563eb;
+        }
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            padding: 3rem 0;
+        }
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .search-section {
+            background: #ffffff;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .search-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(35, 60, 149, 0.1);
+        }
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e5e7eb;
+            background: #ffffff;
+            color: #1f2937;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .articles-section {
+            padding: 3rem 0;
+        }
+        .articles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2.5rem;
+            color: #1f2937;
+        }
+        .articles-count {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .article-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid #2563eb;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .article-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .article-image .zoom-icon {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            font-size: 1.25rem;
+            color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 0.25rem 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .article-image .zoom-icon:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .article-image .caption {
+            position: absolute;
+            bottom: 0.5rem;
+            left: 0.5rem;
+            color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+        .article-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .article-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .article-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1f2937;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .article-excerpt {
+            color: #6b7280;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .article-excerpt b {
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .article-excerpt blockquote {
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: #f3f4f6;
+            border-left: 4px solid #2563eb;
+            font-style: italic;
+            color: #1f2937;
+            font-size: 0.95rem;
+        }
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .article-date {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .article-read-time {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .article-read-time::before {
+            content: "⏱️";
+        }
+        .read-more-btn {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+        .read-more-btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-1px);
+        }
+        .read-more-link {
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: none;
+            align-self: flex-end;
+            transition: all 0.3s ease;
+        }
+        .read-more-link:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+        .featured-article {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .featured-article .article-image {
+            height: 300px;
+        }
+        .featured-article .article-content {
+            padding: 2rem;
+        }
+        .featured-article .article-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        .featured-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .article-footer {
+            padding: 1rem;
+            background-color: #f8fafc;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+        .article-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .article-footer a:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+        .article-footer img {
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 0;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #ffffff;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 800px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            text-align: center;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #6b7280;
+            transition: all 0.3s ease;
+        }
+        .modal-close:hover {
+            color: #2563eb;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        [data-category="digitalization"] .article-category {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        [data-category="it-management"] .article-category {
+            background: #6b21a8;
+            color: #ffffff;
+        }
+        [data-category="automation"] .article-category {
+            background: #10b981;
+            color: #ffffff;
+        }
+        [data-category="erp"] .article-category {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+        @media (max-width: 767px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .search-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                min-width: auto;
+            }
+            .articles-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-article {
+                grid-template-columns: 1fr;
+            }
+            .featured-article .article-image {
+                height: 250px;
+            }
+            .article-image {
+                height: 180px;
+            }
+            .article-category {
+                top: 0.5rem;
+                left: 0.5rem;
+            }
+            .featured-badge {
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+  <header class="bg-white shadow sticky top-0 z-10">
+      <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+              <a href="https://npptec.ru">
+                  <img src="img/Logo.png" alt="Logo" class="h-12">
+              </a>
+              <a href="index.html" class="text-3xl font-bold text-gray-800" style="font-family: 'Russo One', sans-serif;">
+                  Михаил <span class="text-blue-600">Семёнов</span>
+              </a>
+          </div>
+          <nav class="hidden md:flex space-x-6 nav-menu">
+              <a href="articles.html" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Статьи</a>
+              <a href="projects.html" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Проекты</a>
+              <a href="index.html#company" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#company'); return false;">Компания</a>
+              <a href="index.html#contact" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#contact'); return false;">Контакты</a>
+          </nav>
+          <button class="md:hidden text-3xl" id="mobileMenuToggle">☰</button>
+          <nav class="md:hidden flex-col absolute top-full left-0 right-0 bg-white shadow p-4" id="navMenu">
+              <a href="articles.html" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Статьи</a>
+              <a href="projects.html" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Проекты</a>
+              <a href="index.html#company" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#company'); return false;">Компания</a>
+              <a href="index.html#contact" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;" onclick="smoothScroll('#contact'); return false;">Контакты</a>
+          </nav>
+      </div>
+      <style>
+          .nav-menu {
+              gap: 0.4rem;
+          }
+          .nav-menu a {
+              color: #606060;
+          }
+          @media (max-width: 767px) {
+              #navMenu a {
+                  color: #606060;
+              }
+          }
+      </style>
+  </header>
+
+    <main>
+        <section class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white py-16 hero-container">
+            <div class="container mx-auto px-4 text-center fade-in-up">
+                <h1 class="text-3xl font-bold mb-4">Статьи и публикации</h1>
+                <p class="text-lg font-light leading-relaxed">Делюсь опытом в области IT-управления, цифровизации бизнеса и внедрения современных технологий</p>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="container mx-auto px-4">
+                <div class="search-controls">
+                    <div class="search-box">
+                        <div class="search-icon">🔍</div>
+                        <input type="text" class="search-input" placeholder="Поиск по статьям..." id="searchInput">
+                    </div>
+                    <div class="filter-buttons" id="filterButtons">
+                        <button class="filter-btn active" data-category="all">Все статьи</button>
+                        <button class="filter-btn" data-category="digitalization">Цифровизация</button>
+                        <button class="filter-btn" data-category="it-management">IT-управление</button>
+                        <button class="filter-btn" data-category="automation">Автоматизация</button>
+                        <button class="filter-btn" data-category="erp">ERP-системы</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="articles-section">
+            <div class="container mx-auto px-4">
+                <div class="articles-header">
+                    <h2 class="text-3xl font-bold mb-8">Публикации</h2>
+                    <div class="articles-count" id="articlesCount">Показано: 4 из 4 статей</div>
+                </div>
+                <div class="articles-grid" id="articlesGrid">
+                    <article class="article-card featured-article fade-in-up" data-category="digitalization">
+                        <div class="article-image">
+                            <div class="featured-badge">Рекомендуемое</div>
+                            <div class="article-category">Цифровизация</div>
+                            <img src="img/articles/article.jpeg" alt="Томское предприятие в тренде цифровизации">
+                            <div class="caption">Томское предприятие в цифровизации</div>
+                            <div class="zoom-icon" onclick="openModal(this)">🔍</div>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">Томское предприятие в тренде цифровизации</h3>
+                            <div class="article-excerpt">
+                                <p>2 марта 2022 года Президент РФ подписал Указ № 83, направленный на ускоренное развитие IT-отрасли. НПП «Томская электронная компания» активно <b>внедряет цифровые технологии</b>.</p>
+                                <p>Специалисты используют около <b>30 систем</b> электронной отчетности. Среди инноваций — технология <b>VoLTE</b>, а также планы по внедрению <b>5G</b>.</p>
+                                <blockquote>«В 2020 году началась реализация проекта по созданию "умного цеха" на базе интернета вещей» — НПП ТЭК.</blockquote>
+                            </div>
+                            <div class="article-meta">
+                                <span class="article-date">6 марта 2022</span>
+                                <span class="article-read-time">3 мин чтения</span>
+                            </div>
+                            <a href="#" class="read-more-btn">Читать полностью</a>
+                        </div>
+                        <div class="article-footer">
+
+                        </div>
+                    </article>
+                    <article class="article-card fade-in-up" data-category="automation">
+                        <div class="article-image">
+                            <div class="article-category">Автоматизация</div>
+                            <img src="img/articles/изображение_2024-07-22_132901936.png" alt="Внедрение решений в сфере цифровизации">
+                            <div class="caption">Автоматизация процессов</div>
+                            <div class="zoom-icon" onclick="openModal(this)">🔍</div>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">«Томская Электронная Компания» внедрила около тридцати решений в сфере цифровизации бизнеса</h3>
+                            <div class="article-excerpt">
+                                <p>Специалисты отдела используют около <b>30 систем</b> электронной отчетности и цифровых сервисов.</p>
+                                <p>Внедрена технология <b>VoLTE</b>, а также ведётся работа над <b>5G</b> с сотовыми операторами.</p>
+                                <blockquote>«Проект "умный цех" улучшает контроль качества» — НПП ТЭК.</blockquote>
+                            </div>
+                            <div class="article-meta">
+                                <span class="article-date">4 марта 2022</span>
+                                <span class="article-read-time">4 мин чтения</span>
+                            </div>
+                            <a href="#" class="read-more-link">→ Читать далее</a>
+                        </div>
+                        <div class="article-footer">
+
+                        </div>
+                    </article>
+                    <article class="article-card fade-in-up" data-category="it-management">
+                        <div class="article-image">
+                            <div class="article-category">IT-управление</div>
+                            <img src="img/articles/topic2.png" alt="Соглашение с Softline и Microsoft">
+                            <div class="caption">Соглашение с Softline</div>
+                            <div class="zoom-icon" onclick="openModal(this)">🔍</div>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">Softline и Microsoft заключили соглашение Enterprise Agreement с ООО НПП ТЭК</h3>
+                            <div class="article-excerpt">
+                                <p>Softline в Томске заключила с НПП «Томская электронная компания» соглашение Microsoft Enterprise Agreement на поставку ПО.</p>
+                                <p>Это позволяет минимизировать расходы на обновления и использовать последние версии продуктов.</p>
+                                <blockquote>«Softline — компетентный партнер в IT-услугах» — Константин Матвеев.</blockquote>
+                            </div>
+                            <div class="article-meta">
+                                <span class="article-date">30 июля 2012</span>
+                                <span class="article-read-time">6 мин чтения</span>
+                            </div>
+                            <a href="#" class="read-more-link">→ Читать далее</a>
+                        </div>
+                        <div class="article-footer">
+
+                        </div>
+                    </article>
+                    <article class="article-card fade-in-up" data-category="erp">
+                        <div class="article-image">
+                            <div class="article-category">ERP-системы</div>
+                            <img src="img/articles/MS-DAX.jpg" alt="Внедрение ERP-системы">
+                            <div class="caption">Итоги внедрения ERP</div>
+                            <div class="zoom-icon" onclick="openModal(this)">🔍</div>
+                        </div>
+                        <div class="article-content">
+                            <h3 class="article-title">НПП «Томская электронная компания» и «Утилекс АйТи» подводят итоги первого этапа внедрения ERP-системы</h3>
+                            <div class="article-excerpt">
+                                <p>Первый этап внедрения Microsoft Dynamics AX завершён, автоматизированы процессы учёта и планирования.</p>
+                                <p>Система интегрирована с DocsVision и «Банк-Клиент» для снижения ошибок.</p>
+                                <blockquote>«ERP-система улучшила управление операционной деятельностью» — Михаил Семёнов.</blockquote>
+                            </div>
+                            <div class="article-meta">
+                                <span class="article-date">27 февраля 2009</span>
+                                <span class="article-read-time">5 мин чтения</span>
+                            </div>
+                            <a href="#" class="read-more-link">→ Читать далее</a>
+                        </div>
+                        <div class="article-footer">
+
+                        </div>
+                    </article>
+                </div>
+                <div class="no-results" id="noResults" style="display: none;">
+                    <h3 class="text-xl font-bold mb-4">Статьи не найдены</h3>
+                    <p class="text-gray-600">Попробуйте изменить критерии поиска или выбрать другую категорию.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between">
+            <div>
+                <h3 class="text-lg font-bold" style="font-family: 'Russo One', sans-serif;">Михаил Семёнов</h3>
+                <p><a href="articles.html" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Статьи</a></p>
+                <p><a href="projects.html" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Проекты</a></p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold" style="font-family: 'Russo One', sans-serif;">ООО НПП 'ТЭК'</h3>
+                <p><a href="https://npptec.ru" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Сайт • https://npptec.ru</a></p>
+                <p><a href="https://yandex.ru/maps/-/CHg36TYp" target="_blank" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">634040, Россия, г. Томск, ул. Высоцкого, д. 33</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span id="modalClose" class="modal-close">×</span>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <div class="article-category" id="modalCategory">Категория</div>
+            <h2 class="modal-title" id="modalTitle">Название статьи</h2>
+            <div class="modal-meta">
+                <span class="article-date" id="modalDate">Дата</span>
+                <span class="article-read-time" id="modalReadTime">Время чтения</span>
+            </div>
+            <div class="modal-text" id="modalText">
+                Полный текст статьи будет здесь...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        mobileMenuToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('open');
+          mobileMenuToggle.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                navMenu.classList.add('hidden');
+                mobileMenuToggle.textContent = '☰';
+            }
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const articlesGrid = document.getElementById('articlesGrid');
+        const articlesCount = document.getElementById('articlesCount');
+        const noResults = document.getElementById('noResults');
+        let allArticles = [...document.querySelectorAll('.article-card')];
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterArticles();
+            });
+        });
+
+        searchInput.addEventListener('input', filterArticles);
+
+        function filterArticles() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeCategory = document.querySelector('.filter-btn.active').dataset.category;
+            let visibleCount = 0;
+
+            allArticles.forEach(article => {
+                const title = article.querySelector('.article-title').textContent.toLowerCase();
+                const excerpt = article.querySelector('.article-excerpt').textContent.toLowerCase();
+                const category = article.dataset.category;
+
+                const matchesSearch = searchTerm === '' || title.includes(searchTerm) || excerpt.includes(searchTerm);
+                const matchesCategory = activeCategory === 'all' || category === activeCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    article.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+
+            articlesCount.textContent = `Показано: ${visibleCount} из ${allArticles.length} статей`;
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        const readMoreButtons = document.querySelectorAll('.read-more-btn, .read-more-link');
+        const articleModal = document.getElementById('articleModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const modalDate = document.getElementById('modalDate');
+        const modalReadTime = document.getElementById('modalReadTime');
+        const modalCategory = document.getElementById('modalCategory');
+
+        const fullArticles = {
+            "Томское предприятие в тренде цифровизации": {
+                image: "https://www.mikhailsemenov.com/wp-content/themes/MS-theme/img/article.jpeg",
+                category: "",
+                date: "6 марта 2022",
+                readTime: "3 мин чтения",
+                text: "<p>2 марта 2022 года Президент Российской Федерации подписал Указ № 83 «О мерах по обеспечению ускоренного развития отрасли информационных технологий в РФ». Специалисты Отдела информационно-технического обеспечения НПП «Томская электронная компания» ведут около <b>30 систем</b> электронной отчетности и различных электронных сервисов по разным направлениям — метрология, финансы, тендеры, взаимодействие с заказчиками и поставщиками и др.</p><p>Томская электронная компания одной из первых внедрила систему на базе технологии сотовой связи <b>VoLTE</b>, и теперь работник может одновременно получать данные с компьютера и параллельно голосовую информацию от коллеги с другого участка, где выполняются работы. ТЭК активно взаимодействует с сотовыми операторами по ускорению процесса внедрения технологии связи нового поколения <b>5G</b>.</p><p>В 2020 году совместно с Томским политехническим университетом и с использованием оборудования и программного обеспечения компаний «Мегафон» и НПП ТЭК началась реализация проекта по созданию «умного цеха» на базе интернета вещей, работающего с использованием технологий NB-IoT и систем технического зрения, для улучшения результатов и контроля качества производимой продукции.</p><p>В организационной системе предприятия используется электронный документооборот на базе отечественного программного обеспечения DocsVision. На повестке — внедрение электронного архива в конструкторской деятельности, когда речь идет о доработке, запуске серийного продукта и др. Кроме того, ТЭК приобрела специальное программное решение – сервер, который обеспечит создание электронно-цифровой подписи (ЭЦП) сотрудников без привлечения сторонних организаций.</p><p>По словам начальника Отдела информационно-технического обеспечения Михаила Семёнова, «в ближайшее время планируется увеличить количество сотрудников, работающих с программным PLM-комплексом SolidWorks. Необходимо ускорить развёртывание рабочих мест PDM на производстве для более оперативного получения актуальных данных и оптимизации бизнес-процессов. Прорабатываются вопросы по автоматизации рабочих мест с использованием самых современных аппаратных и программных решений. Рассматриваются различные варианты внедрения MES-систем и их дальнейшей интеграции с 1C:ЕRP. Ведётся проект по внедрению новой версии системы электронного документооборота в компании. Проводятся мероприятия по модернизации программного и аппаратного обеспечения на производстве с использованием самых современных решений».</p>"
+            },
+            "«Томская Электронная Компания» внедрила около тридцати решений в сфере цифровизации бизнеса": {
+                image: "https://www.mikhailsemenov.com/wp-content/themes/MS-theme/img/изображение_2024-07-22_132901936.png",
+                category: "",
+                date: "4 марта 2022",
+                readTime: "4 мин чтения",
+                text: "<p>Как следует из сообщения НПП «Томская электронная компания», специалисты отдела информационно-технического обеспечения предприятия используют около <b>30 систем</b> электронной отчетности и различных цифровых сервисов. Отмечается, что цифровизация затронула метрологическое обеспечение, финансовый блок, работу с тендерами, взаимодействие с заказчиками и поставщиками и другие процессы внутри компании.</p><p>В частности, предприятие одним из первых внедрило систему, основанную на технологии сотовой связи <b>VoLTE</b> – благодаря ей работник может одновременно получать данные с компьютера и голосовую информацию из другого производственного участка. В настоящее время НПП «ТЭК» ведет активную работу по взаимодействию с сотовыми операторами и ускорению внедрения технологии <b>5G</b>.</p><p><blockquote>«В 2020 году совместно с Томским политехническим университетом и с использованием оборудования и ПО компаний «Мегафон» в НПП ТЭК началась реализация проекта по созданию «умного цеха» на базе интернета вещей, работающего с использованием технологий NB-IoT и систем технического зрения. Работы ведутся в целях улучшения результатов и контроля качества производимой продукции»,</blockquote> – говорится в сообщении компании.</p><p>Предприятие использует электронный документооборот, функционирующий на базе отечественного ПО DocsVision. В ближайших планах значится внедрение электронного архива, используемого в конструкторской деятельности – а именно в процессах доработки, запуска серийного продукта и т.д. Кроме того, компанией приобретен сервер, который позволит создавать электронно-цифровые подписи (ЭЦП) сотрудников без привлечения сторонних организаций.</p><p><blockquote>– В краткосрочной перспективе компания планирует увеличить количество сотрудников, работающих с программным PLM-комплексом SolidWorks, помогающим управлять жизненным циклом изделия. Нам необходимо ускорить развертывание рабочих мест PDM (системы управления данными об изделии – ред.) на производстве для более оперативного получения актуальных данных и оптимизации бизнес-процессов. Прорабатываются вопросы по автоматизации рабочих мест с использованием самых современных аппаратных и программных решений. Рассматриваются различные варианты внедрения MES (системы управления производством – ред.) и их дальнейшей интеграции с 1C:ЕRP. Кроме того, ведется проект по внедрению новой версии системы электронного документооборота, проводятся мероприятия по модернизации программного и аппаратного обеспечения на производстве с использованием самых современных решений,</blockquote> – рассказал начальник отдела информационно-технического обеспечения Михаил Семёнов.</p>"
+            },
+            "Softline и Microsoft заключили соглашение Enterprise Agreement с ООО НПП ТЭК": {
+                image: "https://www.mikhailsemenov.com/wp-content/themes/MS-theme/img/topic2.png",
+                category: "",
+                date: "30 июля 2012",
+                readTime: "6 мин чтения",
+                text: "<p>Представительство компании Softline в Томске объявляет о заключении соглашения Microsoft Enterprise Agreement (EA) на поставку программного обеспечения Microsoft с ООО «Научно-производственное предприятие «Томская электронная компания» (ООО НПП ТЭК).</p><p>ООО НПП ТЭК – разработчик и поставщик интеллектуального электротехнического оборудования, приборов контроля, регулирования и управления, программно-технических средств автоматизации. Основными объектами автоматизации и сферой применения создаваемых устройств являются предприятия металлургической, химической, нефтехимической, нефтеперерабатывающей промышленности и магистральные трубопроводы. Гибкое современное производство и интеллектуальный потенциал ООО НПП ТЭК позволяют компании предлагать своим клиентам эффективные решения и гарантировать быстрое и качественное выполнение заказа любой сложности.</p><p>В рамках заключенного с Softline соглашения ООО НПП ТЭК лицензировало базовые продукты Microsoft для всех используемых компьютеров, при этом оплата будет производиться в виде ежегодных платежей в течение трех лет, что позволит избежать крупных единовременных инвестиций в приобретение программного обеспечения. По условиям договора заказчику также предоставляется пакет дополнительных бесплатных услуг по программе Software Assurance. Одним из основных преимуществ данной программы является бесплатная возможность использования самых последних версий продуктов Microsoft по мере их появления. Это позволяет компании минимизировать необходимость отслеживать используемые версии программных продуктов, которая, как правило, приводит к увеличению административных расходов и незапланированных трат на приобретение новых версий. Лицензирование всего парка компьютеров с возможностью переноса программного обеспечения с одного ПК на другой значительно снижает риск использования нелицензионного ПО.</p><p><blockquote>«Программа корпоративного лицензирования Enterprise Agreement включает в себя не только поставку лицензионного программного обеспечения, но еще и комплекс дополнительных услуг, предоставляемых поставщиком, таких как техническая поддержка 24х7, обучение сотрудников, планирование внедрения решений Microsoft и ряд других, – говорит Константин Матвеев, руководитель представительства компании Softline в г. Томск. – В рамках корпоративных программ Microsoft с компанией Softline на долгосрочной основе сотрудничают многие крупные компании-лидеры в своих отраслях, и мы рады, что ООО НПП ТЭК вошло в их число».</blockquote></p><p><blockquote>«Мы считаем компанию Softline одним из самых компетентных поставщиков IT-услуг на рынке Томской области, и работа специалистов партнера в рамках данного соглашения – очередное тому подтверждение. Заключенный контракт полностью соответствует стратегическим интересам нашей компании как с точки зрения состава программных продуктов, так и с точки зрения условий работы», – отмечает Михаил Семёнов, заместитель начальника отдела информационных технологий ООО НПП ТЭК.</blockquote></p>"
+            },
+            "НПП «Томская электронная компания» и «Утилекс АйТи» подводят итоги первого этапа внедрения ERP-системы": {
+                image: "https://www.mikhailsemenov.com/wp-content/themes/MS-theme/img/MS-DAX.jpg",
+                category: "",
+                date: "27 февраля 2009",
+                readTime: "5 мин чтения",
+                text: "<p>Научно-производственное предприятие «Томская Электронная Компания» и Компания «Утилекс АйТи», российский поставщик услуг в области ИТ и консалтинга, завершили первый этап внедрения системы управления предприятием на базе Microsoft Dynamics AX.</p><p>В результате первого этапа внедрения решена задача автоматизации процессов учета и планирования материальных ресурсов компании для разработки новых продуктов, серийной продукции и проектной деятельности. За счет регистрации в системе отделом маркетинга клиентских заявок, формирования коммерческих предложений и ведения клиентской базы, а отделом материально-технического снабжения заказов поставщикам, повысилась эффективность планирования ресурсов. Производственно-диспетчерский отдел получил инструмент для оперативного расчета потребностей в полуфабрикатах на основании заказов на продукцию и автоматического создания производственных заказов.</p><p>В ходе проекта специалисты «Утилекс АйТи» реализовали ряд модификаций для упрощения и оптимизации работы сотрудников НПП «ТЭК». Был разработан механизм составления отчетов, позволяющих осуществлять контроль деятельности подразделений компании: автоматическое формирование журналов комплектации под производственные заказы, формирование платежей поставщикам на основании счетов, расчет плановых калькуляций и т.д. Для снижения количества ошибок в результате многократного ввода данных, система Microsoft Dynamics AX интегрирована с системами электронного документооборота DocsVision и «Банк-Клиент», частично с системой бухгалтерского учета «1С». ERP-система стала дополнительным катализатором для оптимизации существующих бизнес-процессов и решения ряда организационных вопросов на предприятии.</p><p>В настоящий момент, подразделения компании, включенные в границы проекта, работают в едином информационном пространстве: используют единые справочники поставщиков и клиентов, работают с единым реестром производственных заказов. Внедрение ERP-системы послужило толчком для создания единой системы нормативно-справочной информации в компании, и сейчас ведется работа в этом направлении.</p><p><blockquote>Михаил Семенов, руководитель проекта со стороны НПП «ТЭК», делится: «Специалисты компании, не охваченные проектом, увидели значительные отличия возможностей новой системы от существующих. В связи с этим рамки проекта расширились за счет активного включения подразделений, чья работа напрямую связана с производством, а также проектных отделов и сервисной службы. В итоге во внедрении была задействована большая группа сотрудников нашей компании, что послужило увеличению числа ключевых пользователей системы. Качество управления операционной деятельностью и информационное взаимодействие между подразделениями заметно улучшилось после первого этапа внедрения и следующий шаг — продолжить автоматизацию управления проектами в ERP-системе, поскольку на сегодняшний день для этого используются другие программные продукты Microsoft».</blockquote></p><p><blockquote>Елена Кошкарова, руководитель проекта со стороны компании «Утилекс АйТи», комментирует: «Microsoft Dynamics AX с одной стороны — платформа, предоставляющая дополнительные возможности дальнейшего расширения и реализации особенностей производства компании. С другой стороны, в ней собраны лучшие мировые бизнес-практики, помогающие оперативно принимать обоснованные управленческие решения. Именно эти факторы обусловили выбор томского предприятия и позволили выполнить поставленные на первом этапе внедрения задачи и заложить фундамент для последующих этапов».</blockquote></p>"
+            }
+        };
+
+        readMoreButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const articleCard = button.closest('.article-card');
+                const title = articleCard.querySelector('.article-title').textContent;
+
+                if (fullArticles[title]) {
+                    const article = fullArticles[title];
+                    modalImage.src = article.image;
+                    modalTitle.textContent = title;
+                    modalCategory.textContent = article.category;
+                    modalDate.textContent = article.date;
+                    modalReadTime.textContent = article.readTime;
+                    modalText.innerHTML = article.text;
+                    articleModal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        function openModal(element) {
+            const img = element.previousElementSibling;
+            const articleCard = element.closest('.article-card');
+            const title = articleCard.querySelector('.article-title').textContent;
+
+            if (fullArticles[title]) {
+                const article = fullArticles[title];
+                modalImage.src = article.image;
+                modalTitle.textContent = title;
+                modalCategory.textContent = article.category;
+                modalDate.textContent = article.date;
+                modalReadTime.textContent = article.readTime;
+                modalText.innerHTML = article.text;
+                articleModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        modalClose.addEventListener('click', () => {
+            articleModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        articleModal.addEventListener('click', (e) => {
+            if (e.target === articleModal) {
+                articleModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

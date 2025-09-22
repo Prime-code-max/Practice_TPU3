@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Проекты Михаила Семёнова - Заместитель генерального директора по ИТ НПП ТЭК. HR-бот, трекер времени, ИТ-регламенты и другие проекты.">
+    <title>Проекты нашей компании</title>
+    <link rel="icon" href="img/icon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media (max-width: 767px) {
+            #navMenu {
+                text-align: center;
+            }
+
+            #navMenu a {
+                display: block;
+                padding: 12px 16px;
+                margin: 4px 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+
+            #navMenu a:last-child {
+                border-bottom: none;
+            }
+
+            #navMenu a:hover {
+                background-color: rgba(37, 99, 235, 0.1);
+            }
+        }
+        #navMenu {
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #navMenu.open {
+            max-height: 500px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 767px) {
+            .project-image {
+                width: 24%;
+                height: auto;
+                max-width: 120px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .modal-content img {
+                max-height: 70vh;
+            }
+            .fade-in-up p {
+                max-width: 100%;
+                font-size: 0.95rem;
+            }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-menu a.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            position: relative;
+            max-width: 896px;
+            width: 90%;
+            padding: 1rem;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #2dd4bf;
+            color: #1e3a8a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        .project-image {
+            cursor: pointer;
+        }
+        #company, #contact {
+            scroll-margin-top: 80px;
+        }
+        @media (max-width: 767px) {
+            .modal-content {
+                width: 100%;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+  <header class="bg-white shadow sticky top-0 z-10">
+      <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+              <a href="https://npptec.ru">
+                  <img src="img/Logo.png" alt="Logo" class="h-12">
+              </a>
+              <a href="index.html" class="text-3xl font-bold text-gray-800" style="font-family: 'Russo One', sans-serif;">
+                  Михаил <span class="text-blue-600">Семёнов</span>
+              </a>
+          </div>
+          <nav class="hidden md:flex space-x-6 nav-menu">
+              <a href="articles.html" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Статьи</a>
+              <a href="projects.html" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Проекты</a>
+              <a href="index.html#company" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Компания</a>
+              <a href="index.html#contact" class="text-lg text-gray-600 hover:text-[#2563eb]" style="font-family: 'Inter', sans-serif;">Контакты</a>
+          </nav>
+          <button class="md:hidden text-3xl" id="mobileMenuToggle">☰</button>
+          <nav class="md:hidden flex-col absolute top-full left-0 right-0 bg-white shadow p-4" id="navMenu">
+              <a href="articles.html" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Статьи</a>
+              <a href="projects.html" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Проекты</a>
+              <a href="index.html#company" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Компания</a>
+              <a href="index.html#contact" class="text-lg text-gray-600 hover:text-[#2563eb] py-2" style="font-family: 'Inter', sans-serif;">Контакты</a>
+          </nav>
+      </div>
+  </header>
+
+    <main>
+        <section class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white py-16">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <div class="fade-in-up">
+                    <h1 class="text-3xl md:text-4xl font-semibold mb-6" style="font-family: 'Russo One', sans-serif;">Проекты нашей компании</h1>
+                    <p class="text-lg md:text-xl max-w-[720px] mx-auto opacity-90 leading-relaxed">
+                        Инновационные решения в области информационных технологий, автоматизации бизнес-процессов и цифровой трансформации
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-3xl font-bold text-center mb-4" style="font-family: 'Russo One', sans-serif;">Ключевые проекты</h2>
+                <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12 leading-relaxed">
+                    Каждый проект — это шаг к более эффективному и современному бизнесу
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl hover:scale-105 transition duration-300 fade-in-up">
+                        <div class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white p-6 rounded-t-lg text-center">
+                            <img src="img/projects/hr-bot.jpg" alt="HR-бот" class="project-image w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white/30">
+                            <h3 class="text-xl font-bold" style="font-family: 'Russo One', sans-serif;">HR-бот в Telegram</h3>
+                            <p class="opacity-80">Автоматизация HR-процессов</p>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Интеллектуальный бот для автоматизации HR-процессов.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🐍</span>Python</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📨</span>Telegram Bot API</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🗄️</span>PostgreSQL</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🔄</span>1С</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl hover:scale-105 transition duration-300 fade-in-up">
+                        <div class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white p-6 rounded-t-lg text-center">
+                            <img src="img/projects/UseMyTime.png" alt="UseMyTime" class="project-image w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white/30">
+                            <h3 class="text-xl font-bold" style="font-family: 'Russo One', sans-serif;">Трекер времени "UseMyTime"</h3>
+                            <p class="opacity-80">Управление проектами</p>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Система учета рабочего времени и управления проектами. Позволяет отслеживать время, затраченное на задачи, генерировать отчеты и анализировать эффективность работы команды.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">⚛️</span>React</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🖥️</span>Node.js</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🍃</span>MongoDB</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📱</span>React Native</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl hover:scale-105 transition duration-300 fade-in-up">
+                        <div class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white p-6 rounded-t-lg text-center">
+                            <img src="img/projects/itt.jpg" alt="ITreg" class="project-image w-32 h-32 rounded-lg mx-auto mb-6 border-4 border-white/30">
+                            <h3 class="text-xl font-bold" style="font-family: 'Russo One', sans-serif;">ИТ-регламенты</h3>
+                            <p class="opacity-80">Документооборот</p>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Комплексная система регламентов и процедур для ИТ-отдела.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📚</span>Confluence</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">✅</span>JIRA</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📂</span>Git</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📋</span>ITIL</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl hover:scale-105 transition duration-300 fade-in-up">
+                        <div class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white p-6 rounded-t-lg text-center">
+                            <img src="img/projects/ai.png" alt="AII" class="project-image w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white/30">
+                            <h3 class="text-xl font-bold" style="font-family: 'Russo One', sans-serif;">AI ChatGPT-боты</h3>
+                            <p class="opacity-80">Искусственный интеллект</p>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Интеллектуальные чат-боты на базе GPT для автоматизации клиентского сервиса, технической поддержки и внутренних бизнес-процессов компании.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🤖</span>OpenAI API</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🐍</span>Python</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">⚡</span>FastAPI</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🗄️</span>Redis</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl hover:scale-105 transition duration-300 fade-in-up">
+                        <div class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white p-6 rounded-t-lg text-center">
+                            <img src="img/projects/sites.jpg" alt="sitess" class="project-image w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white/30">
+                            <h3 class="text-xl font-bold" style="font-family: 'Russo One', sans-serif;">Сайты компании</h3>
+                            <p class="opacity-80">Веб-разработка</p>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Разработка и поддержка корпоративных веб-сайтов.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🌐</span>WordPress</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🐘</span>PHP</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📜</span>JavaScript</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🗄️</span>MySQL</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl hover:scale-105 transition duration-300 fade-in-up">
+                        <div class="bg-gradient-to-r from-[#2563eb] to-[#1e3a8a] text-white p-6 rounded-t-lg text-center">
+                            <img src="img/projects/bitrix24.png" alt="bitrix24" class="project-image w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white/30">
+                            <h3 class="text-xl font-bold" style="font-family: 'Russo One', sans-serif;">Битрикс 24</h3>
+                            <p class="opacity-80">CRM и автоматизация</p>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Внедрение и настройка Битрикс24.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">📈</span>Битрикс24</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🔌</span>REST API</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🪝</span>Webhooks</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium"><span class="mr-1">🔄</span>1С</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 sm:px-6 mt-12 text-center fade-in-up">
+                <h2 class="text-3xl font-bold mb-4" style="font-family: 'Russo One', sans-serif;">Есть идея? Свяжитесь!</h2>
+                <p class="text-gray-600 mb-6 max-w-2xl mx-auto leading-relaxed">
+                    Готовы воплотить ваш проект в жизнь? Напишите нам, и мы обсудим все детали.
+                </p>
+                <a href="index.html#contact" class="bg-[#2dd4bf] text-[#1e3a8a] px-6 py-3 rounded hover:bg-[#26a69a] transition inline-block text-lg font-medium">Связаться</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between">
+            <div>
+                <h3 class="text-lg font-bold" style="font-family: 'Russo One', sans-serif;">Михаил Семёнов</h3>
+                <p><a href="articles.html" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Статьи</a></p>
+                <p><a href="projects.html" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Проекты</a></p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold" style="font-family: 'Russo One', sans-serif;">ООО НПП "ТЭК"</h3>
+                <p><a href="https://npptec.ru" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">Сайт • https://npptec.ru</a></p>
+                <p><a href="https://yandex.ru/maps/-/CHg36TYp" target="_blank" class="text-gray-400 hover:text-white" style="font-family: 'Inter', sans-serif;">634040, Россия, г. Томск, ул. Высоцкого, д. 33</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span id="modalClose" class="modal-close">×</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navMenu = document.getElementById('navMenu');
+            mobileMenuToggle.addEventListener('click', () => {
+              navMenu.classList.toggle('open');
+              mobileMenuToggle.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+            });
+
+            document.querySelectorAll('a[href*="index.html#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const href = anchor.getAttribute('href');
+                    window.location.href = href;
+                });
+            });
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+
+
+        });
+    </script>
+</body>
+</html>
